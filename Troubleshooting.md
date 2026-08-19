@@ -6,21 +6,67 @@ Work through these in order:
 
 1. **Is the calendar it's on actually enabled?** Menu bar icon → **Settings…** → **Calendars**
    — an unticked calendar is completely invisible to MeetAlert (`calendarIds` excludes it from
-   the EventKit query, not just from the UI).
-2. **Is it within the alert window?** MeetAlert only fires for meetings starting within
-   `leadMinutes` from now, up to `lateAlertMinutes` after they've already started. A meeting
-   2 hours out won't alert yet; one that started 20 minutes ago with the default
-   `lateAlertMinutes: 10` never will.
+   the EventKit query, not just from the UI). If you've unticked **every** calendar, that's
+   respected as deliberate — the menu bar says "no calendars selected" and nothing fires, on
+   purpose. That's different from a *stale* selection (e.g. after re-adding an account, whose
+   calendar identifiers changed): MeetAlert detects when a saved selection matches zero real
+   calendars and falls back to watching everything with a ⚠︎ warning, rather than going quietly
+   dead — if you're seeing that warning, re-open Settings → Calendars and re-tick what you want.
+2. **Is it within an alert window?** Each entry in `alertMinutesBefore` (plus a `travelLeadMinutes`
+   window if the meeting has a physical location) opens its own window, from that offset until
+   `lateAlertMinutes` after it. A meeting 2 hours out won't alert yet; with the default
+   `alertMinutesBefore: [3, 0]` and `lateAlertMinutes: 10`, one that started more than 10 minutes
+   ago never will.
 3. **Sync lag.** If the event is genuinely new (just accepted an invite, calendar just synced),
    macOS's own calendar cache might not have it yet — MeetAlert only sees what EventKit already
    has. Open **Calendar.app → Settings → General** and set **"Refresh calendars"** to **Every
    minute**. `lateAlertMinutes` exists specifically to cushion whatever lag remains after that.
 4. **Keyword filter.** Check `ignoreKeywords` (Settings → Filters) — a title containing any of
    those substrings is silently skipped.
-5. **Already ignored.** If you previously clicked "Ignore forever" on this exact occurrence,
-   it's in `state.json`'s `ignoredKeys` — see [Configuration](Configuration#un-ignoring-something)
-   to undo it.
+5. **Already ignored.** Check Settings → **Ignore** — the "Currently ignored" list shows every
+   ignored occurrence and series with a one-click remove. (Under the hood: `state.json`'s
+   `ignoredKeys`/`ignoredSeriesIds`.)
 6. **All-day.** `ignoreAllDay` defaults to `true`.
+7. **Declined.** If you (the current user) declined the invite, it's always skipped — there's
+   no setting to change this.
+
+## The first push came in at urgent priority instead of high
+
+Expected, not a bug: MeetAlert treats you as "away" — idle past `awayIdleSeconds` (default 120s),
+or your screen is locked — and skips the normal high-priority grace window for the *first* push
+when that's the case. If this fires too eagerly, raise `awayIdleSeconds` in Settings.
+
+## Escalation stopped after 3 pushes / stopped once the meeting was 15 minutes old / never escalated at all
+
+Also expected. Escalation repeats at most 3 times, and never continues past 15 minutes after the
+meeting's start time, regardless of `escalationSeconds`. Both bounds are fixed, not configurable.
+If an alert itself first fired *later* than that 15-minute mark (e.g. a very late offset, or a
+missed alert caught up via `lateAlertMinutes`), there's no escalation window left at all by the
+time it fires — you'll get exactly one push and no re-pushes, which is correct, not a bug.
+
+## I acked/snoozed from my phone but it escalated 3 times anyway (self-hosted ntfy)
+
+Check your server's `cache-duration` setting. MeetAlert detects an ACK/snooze by polling the
+topic's message history — if your self-hosted server has caching disabled
+(`cache-duration: 0`), there's no history for it to poll, so your reply is invisible to MeetAlert
+even though ntfy delivered it to your phone fine. Turn message caching back on (it's the default);
+see [ntfy Setup](ntfy-Setup#self-hosting). Public `ntfy.sh` isn't affected — it caches by default.
+
+## The morning agenda push never shows up
+
+- Check `agendaTime` (Settings → Phone → "Send morning agenda") — it defaults **off** (`null`).
+- It's skipped entirely under `MEETALERT_TEST=1`.
+- The agenda push only fires once its hour has passed for the day (`Calendar.current`'s local
+  hour) and only once per calendar day — check `state.json`'s `lastAgendaDay`; if it already
+  matches today, it already fired (or there were no meetings left to summarize) and won't again
+  until tomorrow.
+
+## A later alert never fired for a meeting I dismissed earlier
+
+Expected. Dismissing/ACKing (or Joining from) any of a meeting's alerts marks that whole
+occurrence done — every remaining offset is suppressed and pending snoozes are dropped
+(`alertedKeys` gets a `...@dismissed` key). Use **Snooze** instead of Dismiss if you want the
+alert back later.
 
 ## Menu bar icon is missing
 
