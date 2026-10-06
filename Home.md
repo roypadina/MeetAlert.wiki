@@ -21,7 +21,7 @@ for the pitch and quick install; this wiki goes deeper on setup and day-to-day c
 
 ## Quick facts
 
-- Six Swift files, one Swift Package executable, no Xcode project. `./build.sh` builds and
+- Seven Swift files, one Swift Package executable, no Xcode project. `./build.sh` builds and
   ad-hoc-signs `build/MeetAlert.app`.
 - All state lives under `~/.config/meetalert/` — `config.json` (yours to edit) and `state.json`
   (app-owned, tracks what's already alerted, ignored, and the last morning-agenda date).

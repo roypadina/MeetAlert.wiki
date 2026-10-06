@@ -1,5 +1,11 @@
 # Troubleshooting
 
+## No alerts at all and the menu says "No upcoming meetings" (1.5.2 / 1.5.3)
+
+Those two releases did nothing when built with the macOS 27 SDK (the menu and Settings were bound to
+a different, unstarted store), and touching Settings could reset `config.json` to defaults. Upgrade to
+**1.5.4 or later**, then re-check your `ntfyTopic` and calendar selection.
+
 ## No alerts firing for a meeting I know exists
 
 Work through these in order:

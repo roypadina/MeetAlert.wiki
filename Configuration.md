@@ -28,11 +28,21 @@ MeetAlert stores everything under `~/.config/meetalert/`:
 Declined invites (events where you're a participant marked `.declined`) are always filtered out
 — there's no config field for it.
 
-The Settings window (menu bar icon → **Settings…**, tabs **Alerts / Ignore / Calendars / Phone**)
+The Settings window (menu bar icon → **Settings…**, tabs **Alerts / Ignore / Calendars / Phone / About**)
 covers every field above except raw file editing convenience — it's bound directly to the same
 config object, so GUI edits and file edits are equivalent and interchangeable. The **Ignore** tab
 additionally manages `state.json`'s ignore lists: pre-ignore any meeting in the next 7 days
 (recurring ones: "This time only" / "Whole series") and un-ignore anything with one click.
+
+In **Settings → Alerts**, the *Timing* numbers are steppers with fixed ranges: `lateAlertMinutes`
+2–30, `escalationSeconds` 30–600 (steps of 30), `escalationRepeats` 1–20, `awayIdleSeconds`
+60–600 (steps of 30), `travelLeadMinutes` 10–120 (steps of 5). A hand-edited `config.json` can
+hold other values; the steppers just clamp what you pick in the GUI. The **About** tab shows the
+version and a Support on Ko-fi link.
+
+**Menu bar:** every upcoming meeting with a video-call link is a clickable *Join* row. It only
+opens the link — it does not acknowledge the meeting, so its alerts still fire. The menu also has
+**About MeetAlert** and **Support on Ko-fi** items.
 
 ### Example: quieter defaults, self-hosted ntfy
 
