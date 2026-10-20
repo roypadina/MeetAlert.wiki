@@ -1,5 +1,10 @@
 # Troubleshooting
 
+## MeetAlert uses a lot of CPU while idle (1.5.4 and earlier)
+
+Every dismissed alert panel stayed alive hidden and kept redrawing, so CPU use grew with each alert
+until the app was restarted. Fixed in **1.5.5**: upgrade, or quit and reopen MeetAlert to clear it.
+
 ## No alerts at all and the menu says "No upcoming meetings" (1.5.2 / 1.5.3)
 
 Those two releases did nothing when built with the macOS 27 SDK (the menu and Settings were bound to
