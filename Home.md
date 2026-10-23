@@ -16,6 +16,7 @@ for the pitch and quick install; this wiki goes deeper on setup and day-to-day c
 - **[Configuration](Configuration)** — every `config.json` field with examples, plus
   `state.json`'s `ignoredKeys`/`alertedKeys` semantics and how to un-ignore something by hand.
 - **[Troubleshooting](Troubleshooting)** — no alerts firing, sync lag, missing menu-bar icon,
+- **[Feature requests and contributing](Feature-requests-and-contributing)**: how to ask, supporters first, PR rules.
   re-prompted calendar permission after a rebuild, escalation not bypassing DND, "app is
   damaged" on launch.
 

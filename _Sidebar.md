@@ -5,6 +5,7 @@
 - [Configuration](Configuration)
 - [The Popup](The-Popup)
 - [Troubleshooting](Troubleshooting)
+- [Feature requests and contributing](Feature-requests-and-contributing)
 
 ---
 
