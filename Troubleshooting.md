@@ -1,15 +1,15 @@
 # Troubleshooting
 
-## MeetAlert uses a lot of CPU while idle (1.5.4 and earlier)
+## MeetAlert uses a lot of CPU while idle (older versions)
 
 Every dismissed alert panel stayed alive hidden and kept redrawing, so CPU use grew with each alert
-until the app was restarted. Fixed in **1.5.5**: upgrade, or quit and reopen MeetAlert to clear it.
+until the app was restarted. Fixed in newer releases: upgrade, or quit and reopen MeetAlert to clear it.
 
-## No alerts at all and the menu says "No upcoming meetings" (1.5.2 / 1.5.3)
+## No alerts at all and the menu says "No upcoming meetings" (a few early 1.5.x releases)
 
 Those two releases did nothing when built with the macOS 27 SDK (the menu and Settings were bound to
 a different, unstarted store), and touching Settings could reset `config.json` to defaults. Upgrade to
-**1.5.4 or later**, then re-check your `ntfyTopic` and calendar selection.
+the latest release, then re-check your `ntfyTopic` and calendar selection.
 
 ## No alerts firing for a meeting I know exists
 
@@ -129,7 +129,7 @@ supported by ntfy's iOS app yet, so treat the desktop popup as your real backsto
 ## "MeetAlert is damaged and can't be opened" / "can't verify the developer"
 
 MeetAlert is ad-hoc signed, not notarized — macOS's Gatekeeper doesn't recognize the signer.
-Either right-click the app → **Open** (then **Open** again on the follow-up), or clear the
+Open **System Settings → Privacy & Security** and click **Open Anyway** next to MeetAlert (right-click → Open no longer works on macOS 15+), or clear the
 quarantine flag once:
 
 ```bash

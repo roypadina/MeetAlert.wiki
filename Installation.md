@@ -1,12 +1,13 @@
 # Installation
 
-Requires **macOS 14 (Sonoma) or later**.
+## Requirements
+
+macOS 14 Sonoma or later · Apple Silicon and Intel (universal binary)
 
 ## Homebrew (recommended)
 
 ```bash
-brew tap roypadina/tap
-brew install --cask meetalert
+brew install --cask roypadina/tap/meetalert
 ```
 
 ## Build from source
@@ -34,7 +35,7 @@ open /Applications/MeetAlert.app
 MeetAlert is **ad-hoc signed, not notarized** — there's no paid Apple Developer ID behind it.
 macOS will complain the first time you open it. Either:
 
-- **Right-click the app → Open** (then **Open** again on the follow-up dialog), or
+- Open **System Settings → Privacy & Security**, scroll down and click **Open Anyway** next to MeetAlert (right-click → Open no longer works on macOS 15+), or
 - Clear the quarantine flag once from Terminal:
   ```bash
   xattr -dr com.apple.quarantine /Applications/MeetAlert.app
