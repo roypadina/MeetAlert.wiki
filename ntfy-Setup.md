@@ -35,6 +35,24 @@ needed. `ntfyTopic` is **empty by default**, which means phone push (and escalat
 completely off — desktop popups still work, but nothing reaches your phone until you set a topic
 here. Use the **"Send test push"** button in Settings → ntfy to confirm it's actually working.
 
+## 4b. Password-protected server, access token, fallback
+
+Optional, for a self-hosted server with authentication (e.g. `deny-all`):
+
+- **Access token** (Settings → ntfy → *Access token (optional)*): create one on the server
+  (`ntfy token add <user>`; the user needs read + write on the topic). MeetAlert sends
+  `Authorization: Bearer <token>` on the publish, on the ACK poll and inside the ACK / Snooze 5m
+  buttons (your phone runs those, so the token has to be in the button). It is only ever sent to
+  the same origin as `Server`. The token is stored in the macOS **Keychain**, never in `config.json`.
+  Leave it empty for `ntfy.sh` or any open server: nothing changes.
+- **Fallback topic URL** (*Fallback topic URL (optional)*, e.g. a topic on `ntfy.sh`): if the main
+  publish times out or returns non-2xx, MeetAlert posts the same alert there, without the token and
+  **without ACK / Snooze buttons** (the ACK poll only watches the main topic). Also in the Keychain
+  (a public topic URL is a secret). Empty by default = no fallback.
+- Every push gets the `meetalert` tag first, and a footer (`sender`, `flow`, `event`, `log`).
+  Each send is logged as one line `ntfy event=<id> topic=<topic> http=<status> id=<message id>` in
+  `~/Library/Logs/MeetAlert.log` (the token is never logged; the fallback topic shows as `fallback`).
+
 ## 5. Make urgent priority actually bypass silence
 
 This is the fiddly part, and it's a real limitation of ntfy's mobile clients, not something
