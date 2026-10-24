@@ -128,7 +128,7 @@ supported by ntfy's iOS app yet, so treat the desktop popup as your real backsto
 
 ## "MeetAlert is damaged and can't be opened" / "can't verify the developer"
 
-MeetAlert is ad-hoc signed, not notarized — macOS's Gatekeeper doesn't recognize the signer.
+MeetAlert releases are self-signed with a stable identity, so permissions survive updates (not notarized, so first launch still needs Open Anyway) — macOS's Gatekeeper doesn't recognize the signer.
 Open **System Settings → Privacy & Security** and click **Open Anyway** next to MeetAlert (right-click → Open no longer works on macOS 15+), or clear the
 quarantine flag once:
 

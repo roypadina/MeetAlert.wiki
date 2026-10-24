@@ -32,7 +32,7 @@ open /Applications/MeetAlert.app
 
 ## Gatekeeper / "app is damaged" or "can't verify the developer"
 
-MeetAlert is **ad-hoc signed, not notarized** — there's no paid Apple Developer ID behind it.
+MeetAlert releases are **self-signed with a stable identity, so permissions survive updates (not notarized, so first launch still needs Open Anyway)** — there's no paid Apple Developer ID behind it.
 macOS will complain the first time you open it. Either:
 
 - Open **System Settings → Privacy & Security**, scroll down and click **Open Anyway** next to MeetAlert (right-click → Open no longer works on macOS 15+), or
