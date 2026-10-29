@@ -32,7 +32,7 @@ Work through these in order:
    macOS's own calendar cache might not have it yet — MeetAlert only sees what EventKit already
    has. Open **Calendar.app → Settings → General** and set **"Refresh calendars"** to **Every
    minute**. `lateAlertMinutes` exists specifically to cushion whatever lag remains after that.
-4. **Keyword filter.** Check `ignoreKeywords` (Settings → Filters) — a title containing any of
+4. **Keyword filter.** Check `ignoreKeywords` (Settings → Ignore) — a title containing any of
    those substrings is silently skipped.
 5. **Already ignored.** Check Settings → **Ignore** — the "Currently ignored" list shows every
    ignored occurrence and series with a one-click remove. (Under the hood: `state.json`'s

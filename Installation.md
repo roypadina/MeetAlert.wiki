@@ -54,19 +54,8 @@ Security → Calendars → MeetAlert**, then relaunch.
 
 ## Login item
 
-MeetAlert registers itself to **start at login** automatically via `SMAppService` — but only
-**once, ever**. The very first launch sets a flag (`didRegisterLoginItem`, stored in
-`~/Library/Preferences/com.roy.meetalert.plist`) and calls `register()`; every launch after that
-skips the check entirely, regardless of what the login item's actual status is.
-
-**Removing it:** turn it off via **System Settings → General → Login Items & Extensions** — it
-stays off. MeetAlert never re-checks the login item's status after that first-ever registration,
-so a later launch can't silently re-add it.
-
-**Re-enabling it:** delete the flag and relaunch:
-
-```bash
-defaults delete com.roy.meetalert didRegisterLoginItem
-```
-
-The next launch registers it again, exactly like a fresh install.
+MeetAlert does **not** add itself to Login Items silently. On first launch the **Welcome** window
+offers an **Open at Login** switch; you can change it any time in **Settings → Alerts → Open at
+Login**, or in **System Settings → General → Login Items & Extensions**. (The app has to be in
+`/Applications` for the switch to work.) If macOS shows it as "needs approval", the switch has an
+**Allow in Login Items…** button that opens the right System Settings page.
