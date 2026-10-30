@@ -55,7 +55,7 @@ Security → Calendars → MeetAlert**, then relaunch.
 ## Login item
 
 MeetAlert does **not** add itself to Login Items silently. On first launch the **Welcome** window
-offers an **Open at Login** switch; you can change it any time in **Settings → Alerts → Open at
+offers an **Open at Login** switch (reopen the window any time from **Welcome Guide…** in the status menu); you can change it any time in **Settings → Alerts → Open at
 Login**, or in **System Settings → General → Login Items & Extensions**. (The app has to be in
 `/Applications` for the switch to work.) If macOS shows it as "needs approval", the switch has an
 **Allow in Login Items…** button that opens the right System Settings page.
