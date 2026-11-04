@@ -10,6 +10,10 @@ macOS 14 Sonoma or later · Apple Silicon and Intel (universal binary)
 brew install --cask roypadina/tap/meetalert
 ```
 
+## Updating
+
+MeetAlert 1.9.0 and later ask once whether to check for updates automatically; with your yes they check once a day and ask before installing a new version. Check by hand with **Check for Updates…** in the About window. An update installed this way needs no `xattr` step. Homebrew works too: `brew upgrade --cask meetalert`.
+
 ## Build from source
 
 ```bash
