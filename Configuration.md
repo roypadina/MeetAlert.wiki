@@ -42,7 +42,7 @@ hold other values; the steppers just clamp what you pick in the GUI.
 
 **Menu bar:** every upcoming meeting with a video-call link is a clickable *Join* row. It only
 opens the link — it does not acknowledge the meeting, so its alerts still fire. While an alert is up, a **Current Alert** section offers
-Join, Snooze 5 Minutes and Dismiss. The menu also has **Settings…** (⌘,), **About MeetAlert**,
+Join, Snooze 5 Minutes and Dismiss. The menu also has **Check for Updates…** (it reads **Install Update X.Y.Z…** once one is found), **Settings…** (⌘,), **About MeetAlert**,
 **Welcome Guide…** (reopens the Welcome window), **Support on Ko-fi**, **Edit Config File…** and **Quit MeetAlert** (⌘Q). If calendar access is off, a row
 opens the right page in System Settings.
 
