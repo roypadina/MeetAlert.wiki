@@ -75,8 +75,9 @@ see [ntfy Setup](ntfy-Setup#self-hosting). Public `ntfy.sh` isn't affected — i
 ## A later alert never fired for a meeting I dismissed earlier
 
 Expected. Dismissing/ACKing (or Joining from) any of a meeting's alerts marks that whole
-occurrence done — every remaining offset is suppressed and pending snoozes are dropped
-(`alertedKeys` gets a `...@dismissed` key). Use **Snooze** instead of Dismiss if you want the
+occurrence done — every remaining offset is suppressed, its other open popups close, escalations
+stop and pending snoozes are dropped (`alertedKeys` gets a `...@dismissed` key). Ignoring does the
+same cleanup, across every occurrence when you ignore a series. Use **Snooze** instead of Dismiss if you want the
 alert back later.
 
 ## Menu bar icon is missing
