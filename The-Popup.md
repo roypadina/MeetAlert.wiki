@@ -60,6 +60,11 @@ Multiple due alerts stack downward from the top centre of whichever screen your 
 newest last, with the survivors sliding up when one is closed. If more alerts arrive than fit on
 the screen, extra panels overlap the last slot rather than drawing off-screen.
 
+Each meeting occurrence has at most one popup. A newer alert for the same meeting (the at-start
+one after the 3-minute one, say) replaces the earlier popup and takes over its escalation, and a
+snooze that ends while another popup for that meeting is open is dropped. Different meetings
+still stack as above.
+
 ## Accessibility
 
 - **Increase Contrast** — the translucent material is replaced by an opaque background and the

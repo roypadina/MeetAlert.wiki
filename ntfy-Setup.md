@@ -78,7 +78,9 @@ escalation). **Join only opens the link — it does not ack.** That's a hard ntf
 "view" action just opens a URL on your phone and never talks back to MeetAlert, so there's no way
 for it to also register an ack. Tap **ACK** separately if you want to stop escalation. ntfy caps
 notifications at 3 actions, so without a Join link it's just ACK + Snooze 5m — and escalation
-re-pushes carry ACK (+ Join) too, not just the first one. The separate daily morning-agenda push
+re-pushes carry ACK (+ Join) too, not just the first one. When a newer alert for the same meeting
+replaces an earlier one, the earlier pushes' buttons keep working: ACK on any of them stops the
+meeting, and Snooze 5m snoozes the newer alert. The separate daily morning-agenda push
 (if `agendaTime` is set) is plain default-priority, informational only — no actions, no escalation.
 
 ### Android
