@@ -127,7 +127,7 @@ Do Not Disturb on.
 Workarounds:
 - **Settings → Focus → [your active mode] → Apps** → add **ntfy** to the always-allowed list.
 - Turn off Focus/DND during hours you actually have meetings, if that's simpler.
-- Treat the desktop popup — which never auto-dismisses — as your real backstop, and the phone
+- Treat the desktop popup — which stays up until the meeting ends (or until you act, with Auto-dismiss: Never) — as your real backstop, and the phone
   push as a bonus, not the primary line of defense, until ntfy's iOS app ships full Critical
   Alert support.
 

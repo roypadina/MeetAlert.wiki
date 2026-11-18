@@ -1,7 +1,7 @@
 # MeetAlert Wiki
 
 MeetAlert is a macOS menu-bar app that makes meeting reminders hard to miss: a desktop popup
-that won't auto-dismiss, a phone push via [ntfy](https://ntfy.sh), and an urgent re-push if
+that stays until you act or the meeting ends, a phone push via [ntfy](https://ntfy.sh), and an urgent re-push if
 nobody acknowledges in time. Start with the [README](https://github.com/roypadina/MeetAlert#readme)
 for the pitch and quick install; this wiki goes deeper on setup and day-to-day config.
 

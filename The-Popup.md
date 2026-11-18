@@ -18,6 +18,11 @@ Urgency is never carried by colour alone: the state word, the SF Symbol beside i
 and the countdown's unit all change together. The escalating state also replays a sound, so an
 alert that has already reached your phone is obvious on the desktop too.
 
+An unanswered popup closes by itself at the scheduled meeting end (Settings → Alerts →
+Auto-dismiss: meeting end, a custom number of minutes after the start, or Never). It is never
+closed before 5 minutes after the last alert time, and closing it also cancels the meeting's
+remaining reminders and snoozes. See [Configuration](Configuration).
+
 ## What's on the card
 
 - **Countdown** — right-aligned, monospaced digits so it doesn't jitter as it ticks, updating

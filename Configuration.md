@@ -12,6 +12,8 @@ MeetAlert stores everything under `~/.config/meetalert/`:
 | Field | Type | Default | Meaning |
 |---|---|---|---|
 | `alertMinutesBefore` | [Int] | `[3, 0]` | One alert per entry. Positive = minutes before start, `0` = at start, negative = that many minutes *after* start (a late alert). Deduplicated and sorted descending on load — e.g. `[10, 3, -5]`. If several offsets of the same meeting are due in one scan (event synced in late), they collapse into a single alert (the latest due one) instead of stacking popups. |
+| `autoDismiss` | String | `"meetingEnd"` | When an unanswered alert closes by itself. `"meetingEnd"` = at the scheduled meeting end, `"afterStart"` = `autoDismissMinutes` after the start, `"never"` = stays until you act (the behaviour before 1.11.0). Expiry also cancels that occurrence's remaining reminders and snoozes; phone notifications already delivered stay on the phone. An alert never closes before 5 minutes after the last alert time, so zero-length events and late alerts still show. |
+| `autoDismissMinutes` | Int | `15` | For `"afterStart"`: minutes after the meeting starts (1–1440). Snoozing and later offsets do not restart it. |
 | `lateAlertMinutes` | Int | `10` | Still fire a missed alert up to this many minutes *after* its scheduled time — covers the lag between an event landing in Google/Exchange and macOS's local calendar cache picking it up. |
 | `escalationSeconds` | Int | `120` | Seconds between each escalation re-push. Never continues past 15 minutes after the meeting's start regardless of `escalationSeconds`. If an alert itself first fires later than that 15-minute mark, there's no escalation window left at all — just the one initial push, no re-pushes. |
 | `escalationRepeats` | Int | `3` | How many urgent re-pushes before MeetAlert gives up on one alert. Raise it, with a shorter `escalationSeconds`, to replace ntfy's insistent ring with repetition MeetAlert controls — an ACK stops these, ntfy's insistent ring [cannot be stopped](ntfy-Setup#leave-keep-alerting-for-highest-priority-off). Test mode always caps at one resend. |
@@ -37,7 +39,8 @@ additionally manages `state.json`'s ignore lists: pre-ignore any meeting in the 
 
 In **Settings → Alerts**, the *Timing* numbers are steppers with fixed ranges: `lateAlertMinutes`
 2–30, `escalationSeconds` 30–600 (steps of 30), `escalationRepeats` 1–20, `awayIdleSeconds`
-60–600 (steps of 30), `travelLeadMinutes` 10–120 (steps of 5). A hand-edited `config.json` can
+60–600 (steps of 30), `travelLeadMinutes` 10–120 (steps of 5), and under *Auto-dismiss*
+`autoDismissMinutes` 1–1440 (steps of 5). A hand-edited `config.json` can
 hold other values; the steppers just clamp what you pick in the GUI.
 
 **Menu bar:** every upcoming meeting with a video-call link is a clickable *Join* row. It only
