@@ -45,7 +45,8 @@ Work through these in order:
 
 Expected, not a bug: MeetAlert treats you as "away" — idle past `awayIdleSeconds` (default 120s),
 or your screen is locked — and skips the normal high-priority grace window for the *first* push
-when that's the case. If this fires too eagerly, raise `awayIdleSeconds` in Settings.
+when that's the case. If this fires too eagerly, raise `awayIdleSeconds` in Settings. The other
+cause: *Urgent even at the Mac* (`urgentAtDesk`) is on, which makes every regular alert's first push urgent.
 
 ## Escalation stopped after `escalationRepeats` pushes / stopped once the meeting was 15 minutes old / never escalated at all
 
@@ -53,7 +54,8 @@ Also expected. Escalation repeats at most `escalationRepeats` times (3 by defaul
 meeting's start time, regardless of `escalationSeconds`. Both bounds are fixed, not configurable.
 If an alert itself first fired *later* than that 15-minute mark (e.g. a very late offset, or a
 missed alert caught up via `lateAlertMinutes`), there's no escalation window left at all by the
-time it fires — you'll get exactly one push and no re-pushes, which is correct, not a bug.
+time it fires — you'll get exactly one push and no re-pushes, which is correct, not a bug. The travel-lead alert
+never escalates either when a later alert follows it: that later alert rings instead.
 
 ## I acked/snoozed from my phone but it escalated the full count anyway (self-hosted ntfy)
 
