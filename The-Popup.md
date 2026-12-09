@@ -87,8 +87,8 @@ the menu bar menu: its **Current Alert** section has Join, Snooze 5 Minutes and 
 Multiple due alerts stack downward from the top centre of whichever screen your mouse is on,
 newest last, with the survivors sliding up when one is closed. If more alerts arrive than fit on
 the screen, extra panels overlap the last slot rather than drawing off-screen. A compact Island
-or Capsule takes only its compact height in the stack; opening one overlaps the alert below and
-brings it to the front.
+or Capsule takes only its compact height in the stack; when you point at one it opens in place and
+the alerts below slide down to make room, then slide back when it closes.
 
 Each meeting occurrence has at most one popup. A newer alert for the same meeting (the at-start
 one after the 3-minute one, say) replaces the earlier popup and takes over its escalation, and a
