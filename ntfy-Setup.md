@@ -49,7 +49,8 @@ Optional, for a self-hosted server with authentication (e.g. `deny-all`):
   publish times out or returns non-2xx, MeetAlert posts the same alert there, without the token and
   **without ACK / Snooze buttons** (the ACK poll only watches the main topic). Also in the Keychain
   (a public topic URL is a secret). Empty by default = no fallback.
-- Every push gets the `meetalert` tag first, and a footer (`sender`, `flow`, `event`, `log`).
+- Every push gets the `meetalert` tag first, and a footer (`sender`, `flow`, `event`, `log`) — except the
+  silent `meetack` / `meetsnooze` posted when you answer on the Mac (its body must match exactly).
   Each send is logged as one line `ntfy event=<id> topic=<topic> http=<status> id=<message id>` in
   `~/Library/Logs/MeetAlert.log` (the token is never logged; the fallback topic shows as `fallback`).
 
@@ -96,6 +97,11 @@ break through Do Not Disturb. ntfy creates a separate channel per priority level
    under an "Importance" or "Interruptions" sub-menu).
 
 Without this, a max-priority ntfy push behaves like any other notification under DND — silent.
+
+**Stopping your own ring automation:** if you ring the phone yourself on urgent pushes (e.g. Tasker on ntfy's
+`io.heckel.ntfy.MESSAGE_RECEIVED` broadcast), stop it on a message whose text starts with `meetack ` or `meetsnooze `.
+The phone's ACK / Snooze buttons post that text, and since 1.14.1 MeetAlert posts `meetack <token>` (or `meetsnooze <token>`) too (priority 1,
+tag `wastebasket`, main topic only) when you answer on the Mac within 30 s of an urgent push.
 
 #### Leave "Keep alerting for highest priority" OFF
 
