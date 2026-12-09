@@ -7,8 +7,9 @@ for the pitch and quick install; this wiki goes deeper on setup and day-to-day c
 
 ## Pages
 
-- **[The Popup](The-Popup)** — the alert card itself: urgency states and colours, what every
-  button does, the keyboard shortcuts, stacking, and the accessibility behaviour.
+- **[The Popup](The-Popup)** — the alert itself: urgency states and colours, the three alert
+  styles (Island, Capsule, Hairline) and the per-state style settings, what every button does,
+  the keyboard shortcuts, stacking, and the accessibility behaviour.
 - **[Installation](Installation)** — Homebrew and build-from-source, Gatekeeper/quarantine,
   calendar permission, the login item.
 - **[ntfy Setup](ntfy-Setup)** — picking a topic, subscribing on your phone, and the Android/iOS

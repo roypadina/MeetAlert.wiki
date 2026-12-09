@@ -27,6 +27,7 @@ MeetAlert stores everything under `~/.config/meetalert/`:
 | `ntfyTopic` | String | `""` (empty) | Your private ntfy topic. **Empty means phone push is off entirely** — desktop popups still fire, nothing goes to your phone or gets escalated. See [ntfy Setup](ntfy-Setup). |
 | *(Keychain)* | String | empty | **Access token** and **fallback topic URL**: set in Settings → Phone, stored in the macOS Keychain (not in `config.json`). See [ntfy Setup](ntfy-Setup#4b-password-protected-server-access-token-fallback). |
 | `calendarColors` | [String: String] | `{}` | Per-calendar colour for the alert popup's calendar dot, keyed by EventKit calendar identifier with a `"#RRGGBB"` value — e.g. `{"ABC-123": "#7C5CFF"}`. A calendar with no entry (or an unparseable value) uses the colour macOS already shows for it in Calendar.app, so the default `{}` looks like your calendar app. Set it from the Settings **Calendars** tab, which writes the identifier for you. |
+| `alertStyles` | [String: String] | `{}` | Alert style per moment: keys `upcoming` (before the meeting), `started`, `unanswered`; values `island`, `capsule`, `hairline` — e.g. `{"upcoming": "hairline"}`. A missing or unknown entry uses the default ladder Island → Capsule → Hairline. Set it from the Settings **Alert Style** tab. |
 | `menuBarModeBuiltIn` | String | `"full"` | Menu bar text while only the built-in display is active. `"full"` = time and title (`in 12m · Standup`, `20m left · Standup`), `"timeOnly"` = the same without the title (`in 12m`), `"minimal"` = the icon plus a countdown (`12m`; whole hours from 60 minutes, so `1h` for 60–119). Set it from the Settings **Menu Bar** tab. Warnings ("no calendar access") always show their text. Added in 1.12.0. |
 | `menuBarModeExternal` | String | `"full"` | Same choices, used whenever any external display is connected (including mirroring, clamshell and Sidecar; a Mac without a built-in display always uses this one). macOS draws one menu bar item on every display, so this also applies to the built-in screen while a monitor is plugged in. MeetAlert switches the moment a display is connected or disconnected. |
 | `calendarIds` | [String]? | `null` | `null` watches every calendar. A non-empty list of EventKit calendar identifiers restricts MeetAlert to just those — set this from the Settings **Calendars** checklist rather than typing identifiers by hand. `[]` (every calendar unticked) means **watch nothing, deliberately** — menu bar shows "no calendars selected", no fallback, no warning. A non-empty list that resolves to zero *live* calendars is different: that's treated as **stale** (e.g. an account was re-added and identifiers rotated), so MeetAlert falls back to every calendar and raises the ⚠︎ warning instead of going silently dead. A partial match (some ids resolve, some don't) just uses whatever matched, no warning. |
@@ -34,7 +35,7 @@ MeetAlert stores everything under `~/.config/meetalert/`:
 Declined invites (events where you're a participant marked `.declined`) are always filtered out
 — there's no config field for it.
 
-The Settings window (menu bar icon → **Settings…**, a window of its own with toolbar tabs **Alerts / Ignore / Calendars / Phone / Menu Bar**; it comes to the front, remembers the last tab, and reopening MeetAlert from Finder, Raycast or the Dock opens it)
+The Settings window (menu bar icon → **Settings…**, a window of its own with toolbar tabs **Alerts / Alert Style / Ignore / Calendars / Phone / Menu Bar**; it comes to the front, remembers the last tab, and reopening MeetAlert from Finder, Raycast or the Dock opens it)
 covers every field above except raw file editing convenience — it's bound directly to the same
 config object, so GUI edits and file edits are equivalent and interchangeable. The **Ignore** tab
 additionally manages `state.json`'s ignore lists: pre-ignore any meeting in the next 7 days
@@ -49,7 +50,7 @@ hold other values; the steppers just clamp what you pick in the GUI.
 **Menu bar:** every upcoming meeting with a video-call link is a clickable *Join* row. It only
 opens the link — it does not acknowledge the meeting, so its alerts still fire. While an alert is up, a **Current Alert** section offers
 Join, Snooze 5 Minutes and Dismiss. The menu also has **Check for Updates…** (it reads **Install Update X.Y.Z…** once one is found), **Settings…** (⌘,), **About MeetAlert**,
-**Welcome Guide…** (reopens the Welcome window), **Support on Ko-fi**, **Edit Config File…** and **Quit MeetAlert** (⌘Q). If calendar access is off, a row
+**Welcome Guide…** (reopens the Welcome window), **MeetAlert Guide** (a short illustrated tour; hold ⌥ for every What's New page), **What's New in MeetAlert** (once there is news; it reads "· New" until you open it), **Support on Ko-fi**, **Edit Config File…** and **Quit MeetAlert** (⌘Q). If calendar access is off, a row
 opens the right page in System Settings.
 
 **URL scheme** (Shortcuts, Raycast, `open`): `meetalert://settings`, `meetalert://snooze` (the current alert,
