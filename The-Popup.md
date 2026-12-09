@@ -28,7 +28,7 @@ remaining reminders and snoozes. See [Configuration](Configuration).
 
 | Style | Look | Default for |
 |---|---|---|
-| **Island** | an always-dark tab hugging the top edge — icon, state word, countdown — that opens downward into the full alert | before the meeting |
+| **Island** | an always-dark tab hugging the top edge — icon, state word, meeting title, countdown — that opens downward into the full alert | before the meeting |
 | **Capsule** | a rounded pill — icon, countdown, title, the filled Join and a `…` — that opens into the full row of actions | after it starts |
 | **Hairline** | a flat card with a thin edge, always fully open | when unanswered |
 
@@ -77,25 +77,10 @@ Guide…** still reopens the first-launch Welcome window.
 
 ## Keyboard
 
-Shortcuts become live once you **click the alert**. That click makes the panel the key window
-*without* activating MeetAlert or stealing focus from whatever you were typing in — before it,
-every keystroke still goes to the app you were using, which is the correct behaviour for an
-alert that must not hijack input.
-
-| Key | Action |
-|---|---|
-| `↩` | Join (or Dismiss, when there's no link) |
-| `J` | Join |
-| `5` | Snooze 5 min |
-| `1` | Snooze 1 min |
-| `T` | Snooze until start |
-| `esc` | Snooze 5 min — "go away, come back", never a silent final dismissal |
-| `⌘D` | Dismiss |
-| `⌘⇧I` | Ignore / Ignore series |
-
-Dismiss and Ignore deliberately require modifiers: both are final (Dismiss acks the whole
-occurrence, Ignore is permanent), and a clicked card is the key window — a bare letter would let
-ordinary typing kill an alert.
+The alert has no keyboard shortcuts, so ordinary typing can never act on it. Clicking it makes the
+panel the key window *without* activating MeetAlert or stealing focus from whatever you were typing
+in; that keeps a compact Island or Capsule open until you click elsewhere. For the keyboard, use
+the menu bar menu: its **Current Alert** section has Join, Snooze 5 Minutes and Dismiss.
 
 ## Stacking
 
