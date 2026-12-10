@@ -82,18 +82,27 @@ panel the key window *without* activating MeetAlert or stealing focus from whate
 in; that keeps a compact Island or Capsule open until you click elsewhere. For the keyboard, use
 the menu bar menu: its **Current Alert** section has Join, Snooze 5 Minutes and Dismiss.
 
-## Stacking
+## Several alerts at once
 
-Multiple due alerts stack downward from the top centre of whichever screen your mouse is on,
-newest last, with the survivors sliding up when one is closed. If more alerts arrive than fit on
-the screen, extra panels overlap the last slot rather than drawing off-screen. A compact Island
-or Capsule takes only its compact height in the stack; when you point at one it opens in place and
-the alerts below slide down to make room, then slide back when it closes.
+Two or more due alerts arrive as **one group**: a single card at the top centre of the screen your
+mouse was on, with a header (**3 meetings**) and one row per meeting, newest first. Each row shows
+the state symbol, the title, the state and time (**Starting in 3 min**, **Started 2 min ago**) and
+its one filled button, **Join** (or **Dismiss** with nothing to join). Click a row's title or chevron
+to open it in place: the meta line and Snooze 5 Min, Dismiss, Ignore and More appear below, and the
+row that was open closes. The group grows and shrinks downward from a fixed top edge; it never moves
+another window, and pointing at it never opens, moves or resizes anything.
+
+A meeting that has started or gone unanswered is always open in the group. **Settings → Alert Style
+→ Alerts in a group** picks **Click to expand** (the default) or **Always expanded**. At most five
+rows show, then **+N more**; on a short screen, fewer. Escalation and the phone push stay per
+meeting. When the group drops back to one alert, that alert shows alone in its style again; a change
+between one alert and the group waits while your pointer is on it, for up to 4 seconds, so a button
+doesn't move under a click; new rows wait the same way.
 
 Each meeting occurrence has at most one popup. A newer alert for the same meeting (the at-start
 one after the 3-minute one, say) replaces the earlier popup and takes over its escalation, and a
 snooze that ends while another popup for that meeting is open is dropped. Different meetings
-still stack as above.
+still join the group as above.
 
 ## Accessibility
 
