@@ -4,7 +4,7 @@ MeetAlert is built by one person, in the evenings, and shaped by what people ask
 
 ## From the app (quickest)
 
-Pick **Report a Bug…** or **Request a Feature…** in the MeetAlert menu. Write it in the app and it becomes a public GitHub issue, no GitHub account needed. You choose whether to include the app and macOS version and the recent app log (your ntfy topic is hidden). Now and then, after a meeting ends, a small card asks the same; **Don't Ask Again** stops it for good.
+Pick **Report a Bug…** or **Request a Feature…** in the MeetAlert menu. Write it in the app and it becomes a public GitHub issue, no GitHub account needed. You choose whether to include the app and Mac details (versions, calendar access, phone push on/off) and the recent app log (your ntfy topic is hidden). Now and then, after a meeting ends, a small card asks the same; **Don't Ask Again** stops it for good.
 
 ## Request a feature on GitHub
 
