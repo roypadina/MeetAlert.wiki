@@ -87,14 +87,14 @@ the menu bar menu: its **Current Alert** section has Join, Snooze 5 Minutes and 
 Two or more due alerts arrive as **one group**: a single card at the top centre of the screen your
 mouse was on, with a header (**3 meetings**) and one row per meeting, newest first. Each row shows
 the state symbol, the title, the state and time (**Starting in 3 min**, **Started 2 min ago**) and
-its one filled button, **Join** (or **Dismiss** with nothing to join). Click a row's title or chevron
-to open it in place: the meta line and Snooze 5 Min, Dismiss, Ignore and More appear below, and the
+its **Join** button when there is a link, and a ✕ to dismiss it. Click a row's title or chevron
+to open it in place: the meta line and Snooze 5 Min, Ignore and More appear below, and the
 row that was open closes. The group grows and shrinks downward from a fixed top edge; it never moves
 another window, and pointing at it never opens, moves or resizes anything.
 
 A meeting that has started or gone unanswered is always open in the group. **Settings → Alert Style
 → Alerts in a group** picks **Click to expand** (the default) or **Always expanded**. At most five
-rows show, then **+N more**; on a short screen, fewer. Escalation and the phone push stay per
+rows show, then **+N more**; on a short screen, fewer. The header has **Dismiss All** (it clears every row, also those under **+N more**) and every row has its own ✕ that works without opening the row; dismissing the last row closes the group. Escalation and the phone push stay per
 meeting. When the group drops back to one alert, that alert shows alone in its style again; a change
 between one alert and the group waits while your pointer is on it, for up to 4 seconds, so a button
 doesn't move under a click; new rows wait the same way.
