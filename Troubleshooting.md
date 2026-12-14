@@ -46,7 +46,8 @@ Work through these in order:
 Expected, not a bug: MeetAlert treats you as "away" — idle past `awayIdleSeconds` (default 120s),
 or your screen is locked — and skips the normal high-priority grace window for the *first* push
 when that's the case. If this fires too eagerly, raise `awayIdleSeconds` in Settings. The other
-cause: *Urgent even at the Mac* (`urgentAtDesk`) is on, which makes every regular alert's first push urgent.
+cause: *Urgent even at the Mac* (`urgentAtDesk`) is on, which makes every regular alert's first push urgent. Or *Urgent near the start* (`urgentMinutesBefore`) is set, which makes
+alerts from that many minutes before the start on go out urgent.
 
 ## Escalation stopped after `escalationRepeats` pushes / stopped once the meeting was 15 minutes old / never escalated at all
 

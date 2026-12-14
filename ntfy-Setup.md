@@ -62,7 +62,8 @@ MeetAlert can fix on its own.
 **What MeetAlert sends:** the first alert normally goes out at priority 4 (high) — but if
 MeetAlert thinks you're away from the Mac (idle past `awayIdleSeconds`, or the screen is locked),
 that first push skips straight to priority 5 (urgent) instead, since there's no point waiting on
-a grace window nobody at the desk would see (with `urgentAtDesk` on, it does so at the desk too).
+a grace window nobody at the desk would see (with `urgentAtDesk` on, it does so at the desk too, and with `urgentMinutesBefore` set, for the
+alerts from that many minutes before the start on). An urgent first push carries the tag `rotating_light`.
 The travel-lead alert is the exception: when a later alert follows it, it stays at priority 4 and
 never re-sends; the later alert takes over. Otherwise, if nobody acks within `escalationSeconds`,
 it re-sends at priority 5 (tag `rotating_light`) — up to `escalationRepeats` times (**3** by
