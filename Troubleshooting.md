@@ -24,7 +24,7 @@ Work through these in order:
    calendars and falls back to watching everything with a ⚠︎ warning, rather than going quietly
    dead — if you're seeing that warning, re-open Settings → Calendars and re-tick what you want.
 2. **Is it within an alert window?** Each entry in `alertMinutesBefore` (plus a `travelLeadMinutes`
-   window if the meeting has a physical location) opens its own window, from that offset until
+   window if the meeting has a physical location, and a `headsUpMinutes` window when the Heads-up alert is on) opens its own window, from that offset until
    `lateAlertMinutes` after it. A meeting 2 hours out won't alert yet; with the default
    `alertMinutesBefore: [3, 0]` and `lateAlertMinutes: 10`, one that started more than 10 minutes
    ago never will.
@@ -55,8 +55,8 @@ Also expected. Escalation repeats at most `escalationRepeats` times (3 by defaul
 meeting's start time, regardless of `escalationSeconds`. Both bounds are fixed, not configurable.
 If an alert itself first fired *later* than that 15-minute mark (e.g. a very late offset, or a
 missed alert caught up via `lateAlertMinutes`), there's no escalation window left at all by the
-time it fires — you'll get exactly one push and no re-pushes, which is correct, not a bug. The travel-lead alert
-never escalates either when a later alert follows it: that later alert rings instead.
+time it fires — you'll get exactly one push and no re-pushes, which is correct, not a bug. The travel-lead and heads-up alerts
+never escalate either when a later alert follows them: that later alert rings instead.
 
 ## I acked/snoozed from my phone but it escalated the full count anyway (self-hosted ntfy)
 
@@ -79,7 +79,8 @@ see [ntfy Setup](ntfy-Setup#self-hosting). Public `ntfy.sh` isn't affected — i
 
 Expected. Dismissing/ACKing (or Joining from) any of a meeting's alerts marks that whole
 occurrence done — every remaining offset is suppressed, its other open popups close, escalations
-stop and pending snoozes are dropped (`alertedKeys` gets a `...@dismissed` key). Ignoring does the
+stop and pending snoozes are dropped (`alertedKeys` gets a `...@dismissed` key). The heads-up alert is the exception:
+answering it skips the other before-start alerts but keeps the at-start alert, which then never rings (`...@quiet`). Ignoring does the
 same cleanup, across every occurrence when you ignore a series. Use **Snooze** instead of Dismiss if you want the
 alert back later.
 

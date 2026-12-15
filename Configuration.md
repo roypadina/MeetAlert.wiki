@@ -95,10 +95,11 @@ meetings ignored whole live in `ignoredSeriesIds` instead (just the event identi
 and `ignoredTitles` maps either kind of id to the human label shown in Settings → Ignore.
 
 `alertedKeys` entries are shaped `"<identifier>|<epoch>@<offset>"` — one key per
-(meeting occurrence, `alertMinutesBefore`/`travelLeadMinutes` entry) pair, since each offset
+(meeting occurrence, `alertMinutesBefore`/`travelLeadMinutes`/`headsUpMinutes` entry) pair, since each offset
 alerts independently. Dismissing/ACKing an alert additionally writes a literal `@dismissed`
 suffix (`"<identifier>|<epoch>@dismissed"`) instead of a numeric offset — that key suppresses
-*every* remaining offset of that occurrence, so a dismissed meeting never alerts again.
+*every* remaining offset of that occurrence, so a dismissed meeting never alerts again. Answering the heads-up alert instead marks the other before-start
+offsets alerted and writes `"<identifier>|<epoch>@quiet"`: the at-start alert still comes, but never rings the phone.
 
 - **`alertedKeys`** — every (meeting, offset) pair that's already alerted — plus every occurrence
   that's been dismissed outright (`@dismissed`) — so none of it re-fires. Pruned automatically:
