@@ -50,8 +50,8 @@ In **Settings → Alerts**, the *Timing* numbers are steppers with fixed ranges:
 `autoDismissMinutes` 1–1440 (steps of 5). A hand-edited `config.json` can
 hold other values; the steppers just clamp what you pick in the GUI.
 
-**Menu bar:** every upcoming meeting with a video-call link is a clickable *Join* row. It only
-opens the link — it does not acknowledge the meeting, so its alerts still fire. While an alert is up, a **Current Alert** section offers
+**Menu bar:** every upcoming meeting with a video-call link is a clickable *Join* row. It opens
+the link and ends that meeting's alerts, even before the first one fired (the next occurrence of a recurring meeting still alerts). While an alert is up, a **Current Alert** section offers
 Join, Snooze 5 Minutes and Dismiss. The menu also has **Check for Updates…** (it reads **Install Update X.Y.Z…** once one is found), **Settings…** (⌘,), **About MeetAlert**,
 **Welcome Guide…** (reopens the Welcome window), **MeetAlert Guide** (a short illustrated tour; hold ⌥ for every What's New page), **What's New in MeetAlert** (once there is news; it reads "· New" until you open it), **Support on Ko-fi**, **Edit Config File…** and **Quit MeetAlert** (⌘Q). If calendar access is off, a row
 opens the right page in System Settings.
@@ -96,10 +96,10 @@ and `ignoredTitles` maps either kind of id to the human label shown in Settings 
 
 `alertedKeys` entries are shaped `"<identifier>|<epoch>@<offset>"` — one key per
 (meeting occurrence, `alertMinutesBefore`/`travelLeadMinutes`/`headsUpMinutes` entry) pair, since each offset
-alerts independently. Dismissing/ACKing an alert additionally writes a literal `@dismissed`
+alerts independently. Dismissing/ACKing an alert, or joining from the Mac, additionally writes a literal `@dismissed`
 suffix (`"<identifier>|<epoch>@dismissed"`) instead of a numeric offset — that key suppresses
-*every* remaining offset of that occurrence, so a dismissed meeting never alerts again. Answering the heads-up alert instead marks the other before-start
-offsets alerted and writes `"<identifier>|<epoch>@quiet"`: the at-start alert still comes, but never rings the phone.
+*every* remaining offset of that occurrence, so a dismissed meeting never alerts again. Dismissing or ACKing the heads-up alert instead marks the other before-start
+offsets alerted and writes `"<identifier>|<epoch>@quiet"`: the at-start alert still comes, but never rings the phone. Join on the Mac writes `@dismissed` from the heads-up alert too.
 
 - **`alertedKeys`** — every (meeting, offset) pair that's already alerted — plus every occurrence
   that's been dismissed outright (`@dismissed`) — so none of it re-fires. Pruned automatically:

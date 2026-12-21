@@ -77,10 +77,10 @@ see [ntfy Setup](ntfy-Setup#self-hosting). Public `ntfy.sh` isn't affected — i
 
 ## A later alert never fired for a meeting I dismissed earlier
 
-Expected. Dismissing/ACKing (or Joining from) any of a meeting's alerts marks that whole
+Expected. Dismissing/ACKing (or Joining from) any of a meeting's alerts, or joining it from the menu, marks that whole
 occurrence done — every remaining offset is suppressed, its other open popups close, escalations
 stop and pending snoozes are dropped (`alertedKeys` gets a `...@dismissed` key). The heads-up alert is the exception:
-answering it skips the other before-start alerts but keeps the at-start alert, which then never rings (`...@quiet`). Ignoring does the
+dismissing or ACKing it skips the other before-start alerts but keeps the at-start alert, which then never rings (`...@quiet`); joining from it on the Mac ends every alert. Ignoring does the
 same cleanup, across every occurrence when you ignore a series. Use **Snooze** instead of Dismiss if you want the
 alert back later.
 
